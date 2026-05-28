@@ -1,0 +1,57 @@
+{
+  "name": "encoding-toggle",
+  "displayName": "Encoding Toggle",
+  "description": "Reopen the active file with UTF-8 or GB2312 encoding.",
+  "version": "0.0.1",
+  "publisher": "kr838",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kr838/encoding-toggle.git"
+  },
+  "homepage": "https://github.com/kr838/encoding-toggle#readme",
+  "bugs": {
+    "url": "https://github.com/kr838/encoding-toggle/issues"
+  },
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.120.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "files": [
+    "out",
+    "README.md",
+    "LICENSE",
+    "icon.png"
+  ],
+  "activationEvents": [
+    "onCommand:encoding-toggle.toggleEncoding"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "encoding-toggle.toggleEncoding",
+        "title": "Toggle File Encoding (UTF-8/GB2312)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "encoding-toggle.toggleEncoding",
+        "key": "ctrl+alt+u",
+        "when": "editorTextFocus"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.120.0",
+    "typescript": "^5.4.5"
+  }
+}
